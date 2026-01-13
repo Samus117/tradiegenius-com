@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade Genius | $100 AI Readiness Audit for Australian Tradies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8rem 0 4rem;
+            margin-top: 80px;
+        }
+        
+        .hero-content {
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .hero .tagline {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+        
+        .hero .subtagline {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+        
+        .price-highlight {
+            font-size: 4rem;
+            color: #4ade80;
+            font-weight: bold;
+            margin: 2rem 0;
+            text-shadow: 0 2px 10px rgba(74, 222, 128, 0.3);
+        }
+        
+        .price-original {
+            text-decoration: line-through;
+            color: #cbd5e1;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .price-badge {
+            background: #4ade80;
+            color: #166534;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .cta-button {
+            background: #ff6b6b;
+            color: white;
+            padding: 20px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.3);
+            font-weight: bold;
+        }
+        
+        .cta-button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,107,107,0.4);
+        }
+        
+        .audit-features {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 3rem 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .audit-features h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .feature-icon {
+            font-size: 1.5rem;
+            color: #4ade80;
+            flex-shrink: 0;
+        }
+        
+        .feature-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #4ade80;
+        }
+        
+        .feature-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .process {
+            padding: 5rem 0;
+            background: #f8f9fa;
+        }
+        
+        .process h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .step-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+        }
+        
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .step-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+        
+        .testimonials {
+            padding: 5rem 0;
+            background: white;
+        }
+        
+        .testimonials h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: #555;
+            font-size: 1.1rem;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .testimonial-business {
+            color: #667eea;
+            font-size: 0.9rem;
+        }
+        
+        .guarantee {
+            padding: 3rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .guarantee h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .guarantee p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .contact {
+            padding: 5rem 0;
+            background: #333;
+            color: white;
+            text-align: center;
+        }
+        
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-item {
+            padding: 1rem;
+        }
+        
+        .contact-item h3 {
+            margin-bottom: 0.5rem;
+            color: #667eea;
+        }
+        
+        .urgency {
+            background: #ff6b6b;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 1rem 0;
+            animation: pulse 2s infinite;
+        }
+        
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .price-highlight {
+                font-size: 3rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <span class="logo-icon">🧠</span>
+                Trade Genius
+            </div>
+            <div class="contact-info">
+                <span>📞 [Your Phone]</span>
+                <span>📧 info@tradiegenius.com</span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Transform Your Tradie Business with AI</h1>
+                <p class="tagline">Save 20+ hours per week, prevent costly mistakes, and scale your operations</p>
+                <p class="subtagline">专为澳大利亚技工打造 | Built for Australian Tradies</p>
+                
+                <div class="price-badge">LIMITED TIME OFFER</div>
+                <div class="price-original">Normally $500</div>
+                <div class="price-highlight">$100</div>
+                
+                <a href="#contact" class="cta-button">Book Your AI Readiness Audit Now</a>
+                
+                <div class="audit-features">
+                    <h3>🔍 What You Get in Your AI Readiness Audit:</h3>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <span class="feature-icon">📊</span>
+                            <div class="feature-text">
+                                <h4>Complete Assessment</h4>
+                                <p>Thorough analysis of your current operations and AI readiness</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🎯</span>
+                            <div class="feature-text">
+                                <h4>Custom Recommendations</h4>
+                                <p>Tailored AI solutions for your specific trade business needs</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">💰</span>
+                            <div class="feature-text">
+                                <h4>ROI Projection</h4>
+                                <p>Detailed financial analysis and expected return on investment</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🗺️</span>
+                            <div class="feature-text">
+                                <h4>Implementation Roadmap</h4>
+                                <p>Step-by-step plan to integrate AI into your business</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">⚡</span>
+                            <div class="feature-text">
+                                <h4>Quick Wins</h4>
+                                <p>Identify immediate opportunities for time and cost savings</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">📞</span>
+                            <div class="feature-text">
+                                <h4>Priority Support</h4>
+                                <p>30 days of priority support for implementation questions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process">
+        <div class="container">
+            <h2>How Your AI Readiness Audit Works</h2>
+            <div class="process-steps">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Book Your Audit</h3>
+                    <p>Secure your $100 audit spot and schedule your 30-minute consultation call</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Discovery Call</h3>
+                    <p>We discuss your current operations, challenges, and goals for your tradie business</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>AI Analysis</h3>
+                    <p>Our team analyzes your business and identifies the best AI opportunities for you</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Delivery & Action Plan</h3>
+                    <p>Receive your comprehensive audit report and implementation roadmap</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2>Success Stories from Australian Tradies</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"The AI audit was eye-opening! We identified $50,000 in potential savings and reduced our emergency calls by 80%. Best $100 we've ever spent."</div>
+                    <div class="testimonial-author">John Smith</div>
+                    <div class="testimonial-business">ABC Plumbing Services</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"Trade Genius helped us cut administrative time by 60% and improve cash flow significantly. The ROI was achieved in just 3 months."</div>
+                    <div class="testimonial-author">Mike Johnson</div>
+                    <div class="testimonial-business">Spark Electric</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"The audit revealed automation opportunities we never considered. Now we're saving 20+ hours per week and focusing on growth."</div>
+                    <div class="testimonial-author">David Wilson</div>
+                    <div class="testimonial-business">BuildRight Construction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="guarantee">
+        <div class="container">
+            <h2>100% Satisfaction Guarantee</h2>
+            <p>If you don't get at least 10x value from your AI Readiness Audit, we'll refund your $100 - no questions asked.</p>
+            <div class="urgency">LIMITED SPOTS AVAILABLE - BOOK NOW!</div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>Ready to Transform Your Tradie Business?</h2>
+            <p>Get your comprehensive AI Readiness Audit for just $100 and discover how automation can revolutionize your operations.</p>
+            
+            <div class="contact-info-grid">
+                <div class="contact-item">
+                    <h3>📞 Phone</h3>
+                    <p>[Your Phone Number]</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📧 Email</h3>
+                    <p>info@tradiegenius.com</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📍 Location</h3>
+                    <p>Serving Australian Tradies Nationwide</p>
+                </div>
+            </div>
+            
+            <a href="mailto:info@tradiegenius.com" class="cta-button">Email to Book Your $100 Audit</a>
+            
+            <div class="urgency">SPECIAL OFFER ENDS SOON - ACT NOW!</div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Trade Genius. Transforming Australian Tradies with Intelligent Automation.</p>
+        </div>
+    </footer>
+</body>
+</html>
